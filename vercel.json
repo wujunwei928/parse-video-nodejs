@@ -1,0 +1,8 @@
+{
+  "buildCommand": "pnpm build:web",
+  "functions": {
+    "api/[[...route]].ts": {
+      "runtime": "@vercel/edge"
+    }
+  }
+}

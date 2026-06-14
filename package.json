@@ -15,7 +15,8 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "deploy:cf": "wrangler deploy",
-    "deploy:cf:dev": "wrangler dev"
+    "deploy:cf:dev": "wrangler dev",
+    "build:web": "node -e \"require('fs').cpSync('src/web','public',{recursive:true})\""
   },
   "dependencies": {
     "hono": "^4.6.0",
