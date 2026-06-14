@@ -10,6 +10,12 @@ import { meta } from './routes/meta'
 import { v1 } from './routes/v1'
 import { legacy } from './routes/legacy'
 
+// 副作用 import：触发 parser 注册（06 batch1：抖音/快手/小红书）
+// 07/08 的平台同样在此追加。
+import '../parsers/douyin'
+import '../parsers/kuaishou'
+import '../parsers/redbook'
+
 /**
  * 创建 Hono app。中间件栈（对齐 Go serve.go，去掉限流）：
  *   onError(全局兜底) → CORS → Logger → BasicAuth → 路由
