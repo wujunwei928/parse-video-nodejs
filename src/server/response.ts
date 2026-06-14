@@ -1,13 +1,19 @@
 // src/server/response.ts
 import type { Context } from 'hono'
+import type { ContentfulStatusCode } from 'hono/utils/http-status'
 
 /** v1 成功：{ status:"success", data } （对齐 Go sendSuccess） */
-export function sendSuccess(c: Context, data: unknown, status = 200) {
+export function sendSuccess(c: Context, data: unknown, status: ContentfulStatusCode = 200) {
   return c.json({ status: 'success', data }, status)
 }
 
 /** v1 错误：{ status:"error", error:{code,message} } （对齐 Go sendError） */
-export function sendError(c: Context, httpStatus: number, code: string, message: string) {
+export function sendError(
+  c: Context,
+  httpStatus: ContentfulStatusCode,
+  code: string,
+  message: string,
+) {
   return c.json({ status: 'error', error: { code, message } }, httpStatus)
 }
 
