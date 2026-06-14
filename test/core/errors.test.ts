@@ -13,8 +13,8 @@ describe('ParseError', () => {
 })
 
 describe('classifyParseError', () => {
-  it('ParseError 原样返回', () => {
-    const e = new ParseError('PARSE_FAILED', 'x', 422)
+  it('ParseError 也一律归类 422 PARSE_FAILED（对齐 Go，不透传 status）', () => {
+    const e = new ParseError('UNSUPPORTED_URL', 'x', 400)
     expect(classifyParseError(e)).toEqual({ status: 422, code: 'PARSE_FAILED' })
   })
 

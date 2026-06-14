@@ -28,11 +28,14 @@ export class ParseError extends Error {
 
 /**
  * 将任意错误归类为 HTTP status + code。
- * ParseError 用其自身值；其余一律 PARSE_FAILED 422（对齐 Go classifyParseError）。
+ * 一律返回 422 PARSE_FAILED（对齐 Go cmd/response.go classifyParseError：parser 包
+ * 抛出的任何错误都归一化为解析失败）。
+ *
+ * v1 路由用它统一归一化 parser 层抛出的所有错误；结构化错误（UNSUPPORTED_URL/
+ * UNSUPPORTED_SOURCE/ID_PARSE_NOT_SUPPORTED 等）在路由层预检时直接返回具体 code，
+ * 不经过本函数。ParseError 类本身仍保留 status/code 供其他场景（如 legacy 路由的
+ * sendLegacy 读取 message）使用。
  */
-export function classifyParseError(err: unknown): { status: number; code: string } {
-  if (err instanceof ParseError) {
-    return { status: err.status, code: err.code }
-  }
+export function classifyParseError(_err: unknown): { status: number; code: string } {
   return { status: 422, code: ErrCodes.ParseFailed }
 }
