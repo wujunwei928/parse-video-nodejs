@@ -10,9 +10,10 @@ import { meta } from './routes/meta'
 import { v1 } from './routes/v1'
 import { legacy } from './routes/legacy'
 
-// 副作用 import：触发 parser 注册（06 batch1：抖音/快手/小红书）
+// 副作用 import：触发 parser 注册（全 26 平台）
+// 06 batch1：抖音/快手/小红书
 // 07 batch2：B站/微博/西瓜/皮皮虾/微视/火山/最右
-// 08 的平台同样在此追加。
+// 08 batch3：梨视频/皮皮搞笑/度小视/虎牙/AcFun/绿洲/美拍/逗拍/全民K歌/六间房/新片场/好看/Twitter/腾讯视频/搜狐视频/央视网
 import '../parsers/douyin'
 import '../parsers/kuaishou'
 import '../parsers/redbook'
@@ -23,6 +24,22 @@ import '../parsers/pipixia'
 import '../parsers/weishi'
 import '../parsers/huoshan'
 import '../parsers/zuiyou'
+import '../parsers/lishipin'
+import '../parsers/pipigaoxiao'
+import '../parsers/quanmin'
+import '../parsers/huya'
+import '../parsers/acfun'
+import '../parsers/lvzhou'
+import '../parsers/meipai'
+import '../parsers/doupai'
+import '../parsers/quanminkge'
+import '../parsers/sixroom'
+import '../parsers/xinpianchang'
+import '../parsers/haokan'
+import '../parsers/twitter'
+import '../parsers/qqvideo'
+import '../parsers/sohu'
+import '../parsers/cctv'
 
 /**
  * 创建 Hono app。中间件栈（对齐 Go serve.go，去掉限流）：
