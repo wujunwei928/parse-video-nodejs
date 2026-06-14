@@ -1,0 +1,37 @@
+{
+  "name": "parse-video-nodejs",
+  "version": "0.1.0",
+  "description": "视频去水印解析服务 - TypeScript 版（Cloudflare/Vercel/Node 多平台部署）",
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "dev": "tsx src/adapters/node.ts",
+    "start": "node dist/adapters/node.js",
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "deploy:cf": "wrangler deploy",
+    "deploy:cf:dev": "wrangler dev"
+  },
+  "dependencies": {
+    "hono": "^4.6.0",
+    "ky": "^1.7.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20240909.0",
+    "@eslint/js": "^9.0.0",
+    "@hono/node-server": "^1.13.0",
+    "@types/node": "^22.0.0",
+    "eslint": "^9.0.0",
+    "prettier": "^3.3.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0",
+    "undici": "^6.20.0",
+    "vitest": "^2.1.0",
+    "wrangler": "^3.80.0"
+  }
+}
