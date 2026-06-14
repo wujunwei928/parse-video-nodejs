@@ -15,7 +15,9 @@ export function getPath<T = JsonValue | undefined>(data: unknown, path: string, 
   for (const t of tokens) {
     if (cur == null) return fallback as T
     if (t.kind === 'index') {
-      cur = Array.isArray(cur) ? cur[t.value] : undefined
+      // gjson 兼容：数字段对数组取下标，对对象取数字/字符串 key（如 clarityUrl.1）。
+      // 非数组对象若不含该 key（如普通 map 无数字 key）则返回 undefined。
+      cur = Array.isArray(cur) ? cur[t.value] : (cur as Record<string, unknown>)?.[t.value]
     } else if (t.kind === 'filter') {
       cur = pickMatch(Array.isArray(cur) ? cur : [], t.field, t.value)
     } else {
