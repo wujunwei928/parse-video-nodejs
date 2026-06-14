@@ -14,9 +14,12 @@ import { legacy } from './routes/legacy'
  * 创建 Hono app。中间件栈（对齐 Go serve.go，去掉限流）：
  *   onError(全局兜底) → CORS → Logger → BasicAuth → 路由
  * BasicAuth 豁免：/、/api/v1/health、/api/v1/platforms
+ *
+ * 泛型 E 用于绑定运行时 env 类型（如 CF Workers 的 { Bindings: Env }），
+ * 默认空对象，不影响 Node/Vercel 等无 Bindings 场景。
  */
-export function createApp(): Hono {
-  const app = new Hono()
+export function createApp<E extends object = object>(): Hono<E> {
+  const app = new Hono<E>()
   const cfg = getConfig()
 
   // 全局错误兜底（替代 Go recoveryMiddleware）：所有未捕获错误 → 500 INTERNAL_ERROR
